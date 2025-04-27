@@ -10,3 +10,4 @@ https://github.com/OhKannaDuh/Ferret/wiki/Stellar-Mission-Farming
 * [Repair](https://github.com/OhKannaDuh/Ferret/wiki/Repair-Plugin)
 * [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin)
 * [Crafting Consumables](https://github.com/OhKannaDuh/Ferret/wiki/Crafting-Consumables-Plugin)
+&nbsp;

@@ -1,5 +1,3 @@
-https://github.com/OhKannaDuh/Ferret/wiki/Stellar-Mission-Farming
-
 # Ferret Wiki
 
 ### [Home](https://github.com/OhKannaDuh/Ferret/wiki)

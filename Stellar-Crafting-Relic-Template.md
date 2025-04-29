@@ -2,7 +2,7 @@
 **Supported Plugins:** [Repair](https://github.com/OhKannaDuh/Ferret/wiki/Repair-Plugin), [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin), [Crafting Consumables](https://github.com/OhKannaDuh/Ferret/wiki/Crafting-Consumables-Plugin)
 
 ### Configuration
-- See: [Global Configuration]
+- See: [[Global Configuration]]
 - `StellarCraftingRelic.blacklist`: <[MissionList]()> This is a blacklist to stop certain missions from being selected by the scorer. Usually this can be left blank as failed missions are automatically blacklisted.
 - `StellarCraftingRelic.job_order` <integer[]> A table of job IDs, to determine the order in which jobs will be completed in. Any job at rank 9 relic will be skipped over. This can also usually be left as default (Which is the 8 crafting jobs in order), unless you wanted to do a specific class before another.
 

@@ -1,5 +1,7 @@
 # Repair Plugin
 
+This plugin will automatically repair your gear at the start of Ferret's loop, whenever a piece of gear falls below the threshold property.
+
 ### Configuration
 - `threshold`: `<integer>` (optional, default: 50) A percentage threshold, your gear will be repaired if it falls below this or matches it.
 

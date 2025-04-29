@@ -9,3 +9,8 @@
 * [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin)
 * [Crafting Consumables](https://github.com/OhKannaDuh/Ferret/wiki/Crafting-Consumables-Plugin)
 &nbsp;
+
+### Objects
+
+#### Cosmic Exploration
+* [[MissionList]]

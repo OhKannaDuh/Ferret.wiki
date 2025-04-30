@@ -27,7 +27,7 @@ ferret.plugins.crafting_consumables.medicine_threshold = 1
 #### should_eat and should_drink example
 If you're using these configurables with the [[]] then you might use them like this:
 ```
-ferret.plugins.crafting_consumables.should_drink = function() 
+ferret.plugins.crafting_consumables.should_drink = function(context) 
         if not context.mission then
             return false
         end

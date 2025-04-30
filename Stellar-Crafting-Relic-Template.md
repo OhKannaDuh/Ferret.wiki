@@ -3,8 +3,9 @@
 
 ### Configuration
 - See: [[Global Configuration]]
-- `StellarCraftingRelic.blacklist`: <[MissionList]()> This is a blacklist to stop certain missions from being selected by the scorer. Usually this can be left blank as failed missions are automatically blacklisted.
-- `StellarCraftingRelic.job_order` <integer[]> A table of job IDs, to determine the order in which jobs will be completed in. Any job at rank 9 relic will be skipped over. This can also usually be left as default (Which is the 8 crafting jobs in order), unless you wanted to do a specific class before another.
+- `blacklist`: <[MissionList]()> This is a blacklist to stop certain missions from being selected by the scorer. Usually this can be left blank as failed missions are automatically blacklisted.
+- `auto_blacklist`: <boolean> `(optional, default: true)` Determines whether failed jobs are automatically added to your blacklist.
+- `job_order` <integer[]> A table of job IDs, to determine the order in which jobs will be completed in. Any job at rank 9 relic will be skipped over. This can also usually be left as default (Which is the 8 crafting jobs in order), unless you wanted to do a specific class before another.
 
 ### Methods
 - `StellarCraftingRelic:slow_mode()`: Adds a number of wait times between calls

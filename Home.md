@@ -6,6 +6,7 @@
 relics
 * [Spearfishing Automation](https://github.com/OhKannaDuh/Ferret/wiki/Spearfishing-Template) - Useful for farming aethersands
 ### Plugins
-* [Repair](https://github.com/OhKannaDuh/Ferret/wiki/Repair-Plugin) - Automatically repair your gear at the start of a loop
-* [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin) Automatically extract your materia at the start of a loop
+* [Aetheric Reduction](https://github.com/OhKannaDuh/Ferret/wiki/Aetheric-Reduction-Plugin) - Reduce items
 * [Crafting Consumables](https://github.com/OhKannaDuh/Ferret/wiki/Crafting-Consumables-Plugin) Automatically consume food and medicine before a craft
+* [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin) Automatically extract your materia at the start of a loop
+* [Repair](https://github.com/OhKannaDuh/Ferret/wiki/Repair-Plugin) - Automatically repair your gear at the start of a loop

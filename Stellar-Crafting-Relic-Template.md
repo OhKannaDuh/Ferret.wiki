@@ -28,3 +28,9 @@ ferret.blacklist = ferret.cosmic_exploration.mission_list:filter(function (missi
 end)
 ```
 See [Mission List] and [Mission] for other methods and properties.
+
+### Hooks
+#### PRE_CRAFT
+
+- `mission`: [[Mission]] The current selected mission
+

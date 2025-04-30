@@ -1,6 +1,8 @@
 # Stellar Crafting Relic Template
 **Supported Plugins:** [Repair](https://github.com/OhKannaDuh/Ferret/wiki/Repair-Plugin), [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin), [Crafting Consumables](https://github.com/OhKannaDuh/Ferret/wiki/Crafting-Consumables-Plugin)
 
+**Supported Lanuages:** `en`, `de`, `fr`, `jp`
+
 ### Configuration
 - See: [[Global Configuration]]
 - `blacklist`: <[MissionList]()> This is a blacklist to stop certain missions from being selected by the scorer. Usually this can be left blank as failed missions are automatically blacklisted.

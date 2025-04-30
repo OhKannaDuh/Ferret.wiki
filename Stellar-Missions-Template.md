@@ -1,6 +1,8 @@
 # Stellar Missions Template
 **Supported Plugins:** [Repair](https://github.com/OhKannaDuh/Ferret/wiki/Repair-Plugin), [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin), [Crafting Consumables](https://github.com/OhKannaDuh/Ferret/wiki/Crafting-Consumables-Plugin)
 
+**Supported Lanuages:** `en`, `de`, `fr`, `jp`
+
 ### Configuration
 - See: [[Global Configuration]]
 - `StellarMissions.mission_list`: [[MissionList]] This is a whitelist for missions for the farming script to run, likely created with `StellarMissions:create_job_list`, `StellarMissions:create_job_list_by_names` or `StellarMissions:create_job_list_by_ids`.

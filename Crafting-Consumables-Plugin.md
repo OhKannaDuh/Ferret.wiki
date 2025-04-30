@@ -1,4 +1,4 @@
-# Crafting ConsumablesPlugin
+# Crafting Consumables Plugin
 
 This plugin will automatically use crafting consumables (food and medicine/potions) when it is alerted that a craft is about to start. Can be configured to use food, medicine or both.
 

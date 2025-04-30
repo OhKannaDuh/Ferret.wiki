@@ -23,7 +23,7 @@ As mentioned this isn't usually needed, but can be done as follows:
 ```
 --- This example will black list any missions that start with "A-3"
 ferret.blacklist = ferret.cosmic_exploration.mission_list:filter(function (mission)
-    return ferret:string_starts_with(mission.name:get(), "A-3")
+    return String:starts_with(mission.name:get(), "A-3")
 end)
 ```
 See [Mission List] and [Mission] for other methods and properties.

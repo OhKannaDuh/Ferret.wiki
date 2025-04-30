@@ -7,7 +7,7 @@ This plugin will automatically use crafting consumables (food and medicine/potio
 - `food_threshold`: `<integer>` (optional, default: 5) If you food buff is at or below this amount, more will be consumed.
 - `medicine`: `<string>` (optional, default: '') The name of the medicineitem to use in your locale. Add " <HQ>" to the end to use high quality, check Usage below.
 - `medicine_threshold`: `<integer>` (optional, default: 5) If you medicine buff is at or below this amount, more will be consumed.
-- `should_eat` and `should_drink` `<function>` These are functions that are both called before their respective action, you can overide them to control under which circumstances you eat and drink at. Each of the is passed a context object, see the `#hooks/PRE_CRAFT` section of your templates wiki page for what this context contains.
+- `should_eat` and `should_drink` `<function>` These are functions that are both called before their respective action, you can overide them to control under which circumstances you eat and drink at. Each of the is passed a context object, see the `#hooks/PRE_CRAFT` section of your templates wiki page for what this context contains. More details below,
 
 ### Usage
 As with all plugins, Crafting Consumables is auto registered to ferret when required after requiring Ferret or a template. However if neither `food` or `medicine` is configured, then it will do nothing.
@@ -23,3 +23,16 @@ ferret.plugins.crafting_consumables.food = "Rroneek Steak <HQ>"
 ferret.plugins.crafting_consumables.medicine = "Cunning Craftsman's Tisane <HQ>"
 ferret.plugins.crafting_consumables.medicine_threshold = 1
 ```
+
+#### should_eat and should_drink example
+If you're using these configurables with the [[]] then you might use them like this:
+```
+ferret.plugins.crafting_consumables.should_drink = function() 
+        if not context.mission then
+            return false
+        end
+
+        return mission.class == 'A'
+end
+```
+The above example would only drink on A class missions

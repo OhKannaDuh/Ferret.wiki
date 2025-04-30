@@ -25,7 +25,7 @@ ferret.plugins.crafting_consumables.medicine_threshold = 1
 ```
 
 #### should_eat and should_drink example
-If you're using these configurables with the [[]] then you might use them like this:
+If you're using these configurables with the [Stellar Crafting Relic Automation](https://github.com/OhKannaDuh/Ferret/wiki/Stellar-Crafting-Relic-Template) then you might use them like this:
 ```
 ferret.plugins.crafting_consumables.should_drink = function(context) 
         if not context.mission then

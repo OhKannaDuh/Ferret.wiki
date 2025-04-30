@@ -1,6 +1,8 @@
 # Spearfishing Template
 **Supported Plugins:** [Repair](https://github.com/OhKannaDuh/Ferret/wiki/Repair-Plugin), [Extract Materia](https://github.com/OhKannaDuh/Ferret/wiki/Extract-Materia-Plugin), [Aetheric Reduction](https://github.com/OhKannaDuh/Ferret/wiki/Aetheric-Reduction-Plugin)
 
+**Supported Lanuages:** `en`
+
 ### Configuration
 - See: [[Global Configuration]]
 - `agpreset`: <string|nil> The autohook/gig preset to load

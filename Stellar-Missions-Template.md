@@ -39,7 +39,7 @@ ferret.mission_list = ferret:create_job_list_by_names({
 ```
 #### Mission list from ids
 ```
-ferret.mission_list = ferret:create_job_list_by_id({
+ferret.mission_list = ferret:create_job_list_by_ids({
     23,
     35,
     17,

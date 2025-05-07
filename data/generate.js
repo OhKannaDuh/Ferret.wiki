@@ -30,6 +30,7 @@ const data = {
 const templates = {
   extensions: load_template("extensions"),
   templates: load_template("templates"),
+  sidebar: load_template("sidebar"),
 };
 
 for (var extension of Object.values(data.extensions)) {
@@ -53,3 +54,29 @@ for (var preset of Object.values(data.presets)) {
     markdown
   );
 }
+
+const extensions = [];
+data.extensions.forEach((extension) => {
+  extensions.push({
+    name: extension.name,
+    link: `https://github.com/OhKannaDuh/Ferret/wiki/Extension_${extension.path})`,
+  });
+});
+
+const ferretTemplates = [];
+data.templates.forEach((extension) => {
+  ferretTemplates.push({
+    name: extension.name,
+    link: `https://github.com/OhKannaDuh/Ferret/wiki/Template_${extension.path.replaceAll(
+      "/",
+      "_"
+    )})`,
+  });
+});
+
+const sidebar = templates.sidebar({
+  extensions,
+  templates: ferretTemplates,
+});
+
+fs.writeFileSync(`${output}/_Sidebar.md`, sidebar);

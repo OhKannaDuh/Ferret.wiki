@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Cosmic Exploration: Mission Farmer - Point Farm",
+    "path": "CosmicExploration/MissionFarmer/PointFarm",
+    "parent": "CosmicExploration_MissionFarmer",
+    "description": [],
+    "supported_extensions": ["CraftingConsumables", "ExtraceMateria", "Repair"],
+    "supported_languages": ["en", "de", "fr", "jp"]
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Crafting Consumables",
+    "path": "CraftingConsumables",
+    "key": "crafting_consuamables",
+    "description": [
+      "Configure consumables to eat before crafting.",
+      "While every config option for this plugin is optional, it won't do anything without either a configured food or medicine"
+    ],
+    "config": [
+      {
+        "key": "food",
+        "type": "string",
+        "default": "\"\"",
+        "optional": true,
+        "description": [
+          "The in-game name of the food you want to eat. Add <HQ> to the end for high-quality.",
+          "Example: `Rroneek Steak <HQ>`"
+        ]
+      },
+      {
+        "key": "food_threshold",
+        "type": "integer",
+        "optional": true,
+        "default": 5,
+        "description": [
+          "The amount of minutes or less that must be remaining on your Well Fed buff before re-eating"
+        ]
+      },
+      {
+        "key": "medicine",
+        "type": "string",
+        "optional": true,
+        "default": "\"\"",
+        "description": [
+          "The in-game name of the medicine you want to eat. Add <HQ> to the end for high-quality. e.g. Cunning Craftsman's Tisane <HQ>"
+        ]
+      },
+      {
+        "key": "food_threshold",
+        "type": "integer",
+        "optional": true,
+        "default": 5,
+        "description": [
+          "The amount of minutes or less that must be remaining on your Medicated buff before re-drinking"
+        ]
+      }
+    ],
+    "advanced_config": [
+      {
+        "key": "should_eat",
+        "type": "function(self: Extension, context: Context): boolean",
+        "optional": true,
+        "description": [
+          "A callback to determine whether you should eat food or not. Variables present in the Context will vary depending on your Template, see its wiki entry for more details."
+        ]
+      },
+      {
+        "key": "should_drink",
+        "type": "function(self: Extension, context: Context): boolean",
+        "optional": true,
+        "description": [
+          "A callback to determine whether you should drink medicine or not. Variables present in the Context will vary depending on your Template, see its wiki entry for more details."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Repair",
+    "path": "Repair",
+    "key": "repair",
+    "description": [
+      "Repairs your gear with dark matter when it falls below a configurable threshold"
+    ],
+    "config": [
+      {
+        "key": "threshold",
+        "type": "integer",
+        "optional": true,
+        "default": 50,
+        "description": [
+          "The threshold one piece of your gear must reach before Ferret repairs it."
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Extract Materia",
+    "path": "ExtraceMateria",
+    "key": "extract_materia",
+    "description": ["Extacts Materia from your gear if it can."]
+  },
+  {
+    "name": "Aetheric Reduction",
+    "path": "AethericReduction",
+    "key": "aetheric_rduction",
+    "description": [
+      "Aetherically reduces items in your inventory upon reaching a number of remaining free slots in your inventory."
+    ],
+    "config": [
+      {
+        "key": "reduce_at",
+        "type": "integer",
+        "optional": true,
+        "default": 10,
+        "description": [
+          "Will reduce items in your inventory upon reaching this amount of free spaces."
+        ]
+      }
+    ]
+  }
+]

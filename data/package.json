@@ -1,0 +1,6 @@
+{
+  "name": "ferret-wiki",
+  "dependencies": {
+    "handlebars": "^4.7.8"
+  }
+}

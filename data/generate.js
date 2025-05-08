@@ -25,12 +25,15 @@ const data = {
   extensions: load_json("extensions"),
   templates: load_json("templates"),
   presets: load_json("presets"),
+  models: load_json("models"),
 };
 
 const templates = {
   extensions: load_template("extensions"),
   templates: load_template("templates"),
+  models: load_template("models"),
   sidebar: load_template("sidebar"),
+  home: load_template("home"),
 };
 
 for (var extension of Object.values(data.extensions)) {
@@ -55,22 +58,32 @@ for (var preset of Object.values(data.presets)) {
   );
 }
 
+for (var model of Object.values(data.models)) {
+  const markdown = templates.models(model);
+  fs.writeFileSync(
+    `${output}/Model_${model.name.replaceAll("/", "_")}.md`,
+    markdown
+  );
+}
+
 const extensions = [];
 data.extensions.forEach((extension) => {
   extensions.push({
     name: extension.name,
-    link: `https://github.com/OhKannaDuh/Ferret/wiki/Extension_${extension.path})`,
+    link: `https://github.com/OhKannaDuh/Ferret/wiki/Extension_${extension.path}`,
+    description: extension.description[0],
   });
 });
 
 const ferretTemplates = [];
-data.templates.forEach((extension) => {
+data.templates.forEach((template) => {
   ferretTemplates.push({
-    name: extension.name,
-    link: `https://github.com/OhKannaDuh/Ferret/wiki/Template_${extension.path.replaceAll(
+    name: template.name,
+    link: `https://github.com/OhKannaDuh/Ferret/wiki/Template_${template.path.replaceAll(
       "/",
       "_"
-    )})`,
+    )}`,
+    description: template.description[0],
   });
 });
 
@@ -80,3 +93,9 @@ const sidebar = templates.sidebar({
 });
 
 fs.writeFileSync(`${output}/_Sidebar.md`, sidebar);
+
+const home = templates.home({
+  extension,
+  templates: ferretTemplates,
+});
+fs.writeFileSync(`${output}/Home.md`, sidebar);

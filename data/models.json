@@ -1,0 +1,342 @@
+[
+  {
+    "name": "MissionList",
+    "description": "A collection class for storing Missions",
+    "see": [
+      {
+        "name": "Mission",
+        "link": "Model_Mission"
+      }
+    ],
+    "properties": [
+      {
+        "name": "missions",
+        "type": "Mission[]",
+        "description": "The missions in this collection"
+      }
+    ],
+    "methods": [
+      {
+        "name": "add",
+        "signature": "add(mission: Mission)",
+        "description": "Adds a Mission to the list."
+      },
+      {
+        "name": "filter",
+        "signature": "filter(callback: fun(mission: Mission): boolean): MissionList",
+        "description": "Returns a new MissionList containing only the missions that satisfy the provided callback predicate."
+      },
+      {
+        "name": "filter_by_job",
+        "signature": "filter_by_job(job: Job): MissionList",
+        "description": "Returns a new list of missions where the mission.job matches the given job."
+      },
+      {
+        "name": "filter_by_class",
+        "signature": "filter_by_class(class: string): MissionList",
+        "description": "Returns a new list of missions where the mission.class matches the specified class string."
+      },
+      {
+        "name": "filter_by_names",
+        "signature": "filter_by_names(names: string[]): MissionList",
+        "description": "Filters the list to include only missions whose names (case-insensitive) match one of the given names."
+      },
+      {
+        "name": "filter_by_ids",
+        "signature": "filter_by_ids(ids: integer[]): MissionList",
+        "description": "Filters the list to include only missions whose IDs are in the provided ids array."
+      },
+      {
+        "name": "find_by_name",
+        "signature": "find_by_name(name: string): Mission | nil",
+        "description": "Finds a mission whose name contains the given name (case-insensitive), starting within the first 4 characters. Returns nil if not found."
+      },
+      {
+        "name": "find_by_id",
+        "signature": "find_by_id(id: integer): Mission | nil",
+        "description": "Finds a mission by its ID. Returns nil if not found."
+      },
+      {
+        "name": "first",
+        "signature": "first(): Mission | nil",
+        "description": "Returns the first mission in the list, or nil if the list is empty."
+      },
+      {
+        "name": "random",
+        "signature": "random(): Mission | nil",
+        "description": "Returns a random mission from the list, or nil if the list is empty."
+      },
+      {
+        "name": "has_id",
+        "signature": "has_id(id: integer): boolean",
+        "description": "Checks if any mission in the list has the specified ID."
+      },
+      {
+        "name": "get_overlap",
+        "signature": "get_overlap(other: MissionList): MissionList",
+        "description": "Returns a new MissionList containing missions that exist in both the current list and another MissionList, based on matching ID."
+      },
+      {
+        "name": "is_empty",
+        "signature": "is_empty(): boolean",
+        "description": "Returns true if the mission list is empty."
+      },
+      {
+        "name": "get_classes",
+        "signature": "get_classes(): string[]",
+        "description": "Returns a list of all unique mission classes."
+      },
+      {
+        "name": "count",
+        "signature": "count(): number",
+        "description": "Returns the number of missions in the list."
+      },
+      {
+        "name": "to_string",
+        "signature": "to_string(): string",
+        "description": "Returns a comma-separated string of mission names, prefixed with 'Mission List: '."
+      },
+      {
+        "name": "to_id_string",
+        "signature": "to_id_string(): string",
+        "description": "Returns a comma-separated string of mission IDs, prefixed with 'Mission List: '."
+      }
+    ]
+  },
+  {
+    "name": "Mission",
+    "description": ["Represents a Cosmic Exploration Mission"],
+    "see": [
+      {
+        "name": "MissionList",
+        "link": "Model_MissionList"
+      }
+    ],
+    "properties": [
+      {
+        "name": "id",
+        "type": "integer",
+        "description": ["Mission identifier"]
+      },
+      {
+        "name": "name",
+        "type": "Translatable",
+        "description": ["Localized name of the mission"]
+      },
+      {
+        "name": "job",
+        "type": "integer",
+        "description": ["Primary job for the mission"]
+      },
+      {
+        "name": "class",
+        "type": "string",
+        "description": ["Class type for the mission"]
+      },
+      {
+        "name": "time_limit",
+        "type": "number",
+        "description": ["Time limit to complete the mission"]
+      },
+      {
+        "name": "silver_threshold",
+        "type": "number",
+        "description": ["Minimum score required for silver rating"]
+      },
+      {
+        "name": "gold_threshold",
+        "type": "number",
+        "description": ["Minimum score required for gold rating"]
+      },
+      {
+        "name": "has_secondary_job",
+        "type": "boolean",
+        "description": ["True if a secondary job is required"]
+      },
+      {
+        "name": "secondary_job",
+        "type": "integer | nil",
+        "description": ["Optional secondary job"]
+      },
+      {
+        "name": "cosmocredit",
+        "type": "number",
+        "description": ["CosmoCredit reward value"]
+      },
+      {
+        "name": "lunarcredit",
+        "type": "number",
+        "description": ["LunarCredit reward value"]
+      },
+      {
+        "name": "exp_reward",
+        "type": "table",
+        "description": ["Experience rewards given for mission completion"]
+      },
+      {
+        "name": "has_multiple_recipes",
+        "type": "boolean",
+        "description": ["True if the mission supports multiple recipes"]
+      },
+      {
+        "name": "multi_craft_config",
+        "type": "table",
+        "description": ["Configuration for multi-crafting setup"]
+      }
+    ],
+    "methods": [
+      [
+        {
+          "name": "with_de_name",
+          "signature": "with_de_name(name: string): Mission",
+          "description": "Sets the German translation for the mission name."
+        },
+        {
+          "name": "with_fr_name",
+          "signature": "with_fr_name(name: string): Mission",
+          "description": "Sets the French translation for the mission name."
+        },
+        {
+          "name": "with_jp_name",
+          "signature": "with_jp_name(name: string): Mission",
+          "description": "Sets the Japanese translation for the mission name."
+        },
+        {
+          "name": "with_time_limit",
+          "signature": "with_time_limit(time_limit: integer): Mission",
+          "description": "Sets the time limit for the mission."
+        },
+        {
+          "name": "with_silver_threshold",
+          "signature": "with_silver_threshold(silver_threshold: integer): Mission",
+          "description": "Sets the silver performance threshold for the mission."
+        },
+        {
+          "name": "with_gold_threshold",
+          "signature": "with_gold_threshold(gold_threshold: integer): Mission",
+          "description": "Sets the gold performance threshold for the mission."
+        },
+        {
+          "name": "with_has_secondary_job",
+          "signature": "with_has_secondary_job(): Mission",
+          "description": "Marks the mission as having a secondary job."
+        },
+        {
+          "name": "with_secondary_job",
+          "signature": "with_secondary_job(job: Job): Mission",
+          "description": "Sets the secondary job for the mission."
+        },
+        {
+          "name": "with_cosmocredit",
+          "signature": "with_cosmocredit(cosmocredit: integer): Mission",
+          "description": "Sets the cosmocredit reward for the mission."
+        },
+        {
+          "name": "with_lunarcredit",
+          "signature": "with_lunarcredit(lunarcredit: integer): Mission",
+          "description": "Sets the lunarcredit reward for the mission."
+        },
+        {
+          "name": "with_exp_reward",
+          "signature": "with_exp_reward(reward: table): Mission",
+          "description": "Adds an experience reward to the mission."
+        },
+        {
+          "name": "with_multiple_recipes",
+          "signature": "with_multiple_recipes(): Mission",
+          "description": "Marks the mission as having multiple crafting recipes."
+        },
+        {
+          "name": "with_multi_craft_config",
+          "signature": "with_multi_craft_config(config: table): Mission",
+          "description": "Sets the configuration for multiple recipe crafting."
+        },
+        {
+          "name": "with_time_restriction",
+          "signature": "with_time_restriction(start: integer, finish: integer): Mission",
+          "description": "Applies a time restriction to the mission's availability."
+        },
+        {
+          "name": "with_weather_restriction",
+          "signature": "with_weather_restriction(weather: Weather): Mission",
+          "description": "Applies a weather restriction to the mission's availability."
+        },
+        {
+          "name": "is_available",
+          "signature": "is_available(): boolean",
+          "description": "Checks whether the mission is currently available based on time or weather restrictions."
+        },
+        {
+          "name": "start",
+          "signature": "start(): boolean",
+          "description": "Begins the mission."
+        },
+        {
+          "name": "is_complete",
+          "signature": "is_complete(goal: MissionResult): boolean",
+          "description": "Checks whether the mission has been completed based on the provided goal."
+        },
+        {
+          "name": "get_score",
+          "signature": "get_score(): MissionScore",
+          "description": "Returns the current score of the mission."
+        },
+        {
+          "name": "wait_for_crafting_ui_or_mission_complete",
+          "signature": "wait_for_crafting_ui_or_mission_complete(goal: MissionResult)",
+          "description": "Waits for the crafting UI to appear or for the mission to be completed."
+        },
+        {
+          "name": "has_base_crafting_material",
+          "signature": "has_base_crafting_material(): boolean",
+          "description": "Checks if the necessary base crafting materials are available."
+        },
+        {
+          "name": "craft_current",
+          "signature": "craft_current(): boolean, string",
+          "description": "Crafts the current recipe and returns whether it was successful along with a message."
+        },
+        {
+          "name": "single_recipe",
+          "signature": "single_recipe(goal: MissionResult): MissionScore, string",
+          "description": "Handles crafting a single recipe until the mission goal is achieved."
+        },
+        {
+          "name": "multi_recipe",
+          "signature": "multi_recipe(goal: MissionResult): MissionScore, string",
+          "description": "Handles crafting multiple recipes based on the mission configuration until the goal is achieved."
+        },
+        {
+          "name": "handle",
+          "signature": "handle(goal: MissionResult): MissionScore, string",
+          "description": "Handles the crafting process, deciding whether to craft a single or multiple recipes."
+        },
+        {
+          "name": "finish",
+          "signature": "finish(result: MissionResult)",
+          "description": "Finishes the mission, reporting or abandoning it based on the result."
+        },
+        {
+          "name": "report",
+          "signature": "report(): boolean",
+          "description": "Reports the mission's progress to the relevant addon interface."
+        },
+        {
+          "name": "abandon",
+          "signature": "abandon(): boolean",
+          "description": "Abandons the mission and reports it as such to the relevant addon interface."
+        },
+        {
+          "name": "to_string",
+          "signature": "to_string(): string",
+          "description": "Returns a string representation of the mission, including its ID, name, job, and class."
+        },
+        {
+          "name": "__tostring",
+          "signature": "__tostring(): string",
+          "description": "Returns a string representation of the mission's name."
+        }
+      ]
+    ]
+  }
+]

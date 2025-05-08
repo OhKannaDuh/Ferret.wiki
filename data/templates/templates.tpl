@@ -18,6 +18,10 @@
 **Presets**: {{{preset_links presets}}}
 {{/if}}
 
+{{#if see}}
+**See Also**: {{#each see}} [{{name}}]({{_link link}}){{#unless @last}}, {{/unless}} {{/each}}
+{{/if}}
+
 {{#each description}}
 {{this}}
 
@@ -53,4 +57,23 @@
 
 {{/each}}
 {{/if}}
+{{/if}}
+
+{{#if events}}
+## Events
+
+{{#each events}}
+### `{{event}}`
+
+{{#if context}}
+**Context:**
+{{#each context}}
+- **`{{key}}`**: `{{type}}`  
+  {{#each description}}{{this}}
+  {{/each}}
+
+{{/each}}
+{{/if}}
+
+{{/each}}
 {{/if}}

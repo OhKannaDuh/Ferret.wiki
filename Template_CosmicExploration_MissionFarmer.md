@@ -10,6 +10,9 @@
 **Presets**: [PointFarm](https://github.com/OhKannaDuh/Ferret/wiki/Preset_PointFarm)
 
 
+This template will try to run missions in your configured whitelist (mission_list), abnadoning missions to refresh the list if required.
+
+
 ## Configuration
 
 - **`mission_list`**: `MissionList`  
@@ -23,10 +26,9 @@
 
 The most basic usage would look like this, and most additional configuration should go between the first line where we require our template and where we set the job and mission list
 ```
-local ferret = require("Ferret/Templates/StellarMissions")
+local ferret = require("Ferret/Templates/CosmicExploration/MissionFarmer")
 
-ferret.job = GetClassJobId()
-ferret.mission_list = ferret:create_job_list(function(mission)
+ferret.mission_list = CosmicExploration:create_mission_list(function(mission)
     return mission.class ~= "A"
 end)
 
@@ -38,7 +40,7 @@ ferret:start()
 #### Mission list from names
 
 ```
-ferret.mission_list = ferret:create_mission_list_from_names({
+ferret.mission_list = CosmicExploration:create_mission_list_from_names({
     "A-1: High-grade Paper",
     "A-1: Specialized Materials I",
     "Heat-resistant Resin",
@@ -49,11 +51,12 @@ ferret.mission_list = ferret:create_mission_list_from_names({
 #### Mission list from ids
 
 ```
-ferret.mission_list = ferret:create_mission_list_from_ods({
+ferret.mission_list = CosmicExploration:create_mission_list_from_ids({
     23,
     35,
     17,
     24,
 })
 ```
+
 

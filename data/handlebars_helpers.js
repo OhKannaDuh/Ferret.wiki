@@ -27,6 +27,17 @@ handlebars.registerHelper("template_link", function (name) {
   )}](https://github.com/OhKannaDuh/Ferret/wiki/Template_${name})`;
 });
 
+handlebars.registerHelper("_link", function (name) {
+  return `[${name.replace(
+    "_",
+    "/"
+  )}](https://github.com/OhKannaDuh/Ferret/wiki/${name})`;
+});
+
 handlebars.registerHelper("join", function (arr, separator) {
   return Array.isArray(arr) ? arr.join(separator || ", ") : "";
+});
+
+handlebars.registerHelper("arrayify", function (value) {
+  return Array.isArray(value) ? value : [value];
 });

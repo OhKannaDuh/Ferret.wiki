@@ -2,7 +2,9 @@
   {
     "name": "Cosmic Exploration: Mission Farmer",
     "path": "CosmicExploration/MissionFarmer",
-    "description": [],
+    "description": [
+      "This template will try to run missions in your configured whitelist (mission_list), abnadoning missions to refresh the list if required."
+    ],
     "supported_extensions": ["CraftingConsumables", "ExtraceMateria", "Repair"],
     "supported_languages": ["en", "de", "fr", "jp"],
     "presets": ["PointFarm"],
@@ -26,10 +28,9 @@
       "description": [
         "The most basic usage would look like this, and most additional configuration should go between the first line where we require our template and where we set the job and mission list",
         "```",
-        "local ferret = require(\"Ferret/Templates/StellarMissions\")",
+        "local ferret = require(\"Ferret/Templates/CosmicExploration/MissionFarmer\")",
         "",
-        "ferret.job = GetClassJobId()",
-        "ferret.mission_list = ferret:create_job_list(function(mission)",
+        "ferret.mission_list = CosmicExploration:create_mission_list(function(mission)",
         "    return mission.class ~= \"A\"",
         "end)",
         "",
@@ -41,7 +42,7 @@
           "name": "Mission list from names",
           "description": [
             "```",
-            "ferret.mission_list = ferret:create_mission_list_from_names({",
+            "ferret.mission_list = CosmicExploration:create_mission_list_from_names({",
             "    \"A-1: High-grade Paper\",",
             "    \"A-1: Specialized Materials I\",",
             "    \"Heat-resistant Resin\",",
@@ -54,7 +55,7 @@
           "name": "Mission list from ids",
           "description": [
             "```",
-            "ferret.mission_list = ferret:create_mission_list_from_ods({",
+            "ferret.mission_list = CosmicExploration:create_mission_list_from_ids({",
             "    23,",
             "    35,",
             "    17,",
@@ -65,5 +66,92 @@
         }
       ]
     }
+  },
+  {
+    "name": "Cosmic Exploration: Relic Automator",
+    "path": "CosmicExploration/RelicAutomator",
+    "description": [
+      "This template will farm crafting relics for each of your jobs, upgrading them ay Researchingway along the way. Once a relic is finished it will move onto the next job.",
+      "Missions are chosen using an algorith based on how much exp them mission gives and the amounts of exp tou need."
+    ],
+    "supported_extensions": ["CraftingConsumables", "ExtraceMateria", "Repair"],
+    "supported_languages": ["en", "de", "fr", "jp"],
+    "see": [
+      {
+        "name": "Mission",
+        "link": "Model_Mission"
+      },
+      {
+        "name": "MissionList",
+        "link": "Model_MissionList"
+      }
+    ],
+    "config": [
+      {
+        "key": "black_list",
+        "type": "MissionList",
+        "optional": true,
+        "default": "MissionList()",
+        "description": [
+          "This is a that will prevent missions from being chosen by the mission choosing algorithm.`"
+        ]
+      },
+      {
+        "key": "job_order",
+        "type": "Job[]",
+        "optional": true,
+        "default": "(8 crafting jobs in order)",
+        "description": [
+          "A table of job IDs, to determine the order in which jobs will be completed in.",
+          "Any job at rank 9 relic will be skipped over. This can also usually be left as default (Which is the 8 crafting jobs in order), unless you wanted to do a specific class before another."
+        ]
+      },
+      {
+        "key": "auto_blacklist",
+        "type": "boolean",
+        "optional": true,
+        "default": "true",
+        "description": [
+          "Determines whether failed jobs are automatically added to your blacklist."
+        ]
+      }
+    ],
+    "usage": {
+      "description": [
+        "The most basic usage would look like this, and most additional configuration should go between the first line where we require our template and where we start:",
+        "```",
+        "local ferret = require(\"Ferret/Templates/CosmicExploration/RelicAutomator\")",
+        "",
+        "ferret:start()",
+        "```"
+      ],
+      "segments": [
+        {
+          "name": "Setting up a black list",
+          "description": [
+            "As mentioned this isn't usually needed, but can be done as follows:",
+            "",
+            "```",
+            "--- This example will black list any missions that start with \"A-3\"",
+            "ferret.blacklist = ferret.cosmic_exploration.mission_list:filter(function (mission)",
+            "    return String:starts_with(mission.name:get(), \"A-3\")",
+            "end)",
+            "```"
+          ]
+        }
+      ]
+    },
+    "events": [
+      {
+        "event": "PRE_CRAFT",
+        "context": [
+          {
+            "key": "mission",
+            "type": "Mission",
+            "description": ["The active mission."]
+          }
+        ]
+      }
+    ]
   }
 ]

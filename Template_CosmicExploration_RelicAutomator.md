@@ -17,7 +17,7 @@ Missions are chosen using an algorith based on how much exp them mission gives a
 
 ## Configuration
 
-- **`black_list`**: `MissionList`  
+- **`blacklist`**: `MissionList`  
   This is a that will prevent missions from being chosen by the mission choosing algorithm.&#x60;
 
 - **`job_order`**: `Job[]`  
